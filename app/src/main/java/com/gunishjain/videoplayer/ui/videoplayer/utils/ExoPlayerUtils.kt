@@ -14,7 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.media3.common.C
 import androidx.media3.common.Player
-import kotlinx.coroutines.NonCancellable.isActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 
 @Composable
@@ -67,15 +67,21 @@ fun VideoScrubber(player: Player) {
             value = currentPos.toFloat(),
             valueRange = 0f..progressState.duration.coerceAtLeast(1L).toFloat(),
             onValueChange = { newPos ->
-                isScrubbing = true
-                scrubPosition = newPos.toLong()
+                if (!isScrubbing) {
+                    isScrubbing = true
+                    player.pause() // Pause while scrubbing for smoothness
+                }
+                val seekTarget = newPos.toLong()
+                scrubPosition = seekTarget
+                player.seekTo(seekTarget) // Now works smoothly with SeekParameters.EXACT
             },
             onValueChangeFinished = {
                 player.seekTo(scrubPosition)
                 isScrubbing = false
+                player.play() // Resume playback
             },
             colors = SliderDefaults.colors(
-                thumbColor = Color.White,
+                thumbColor = Color.Black,
                 activeTrackColor = Color.Red,
                 inactiveTrackColor = Color.Gray.copy(alpha = 0.5f)
             )
