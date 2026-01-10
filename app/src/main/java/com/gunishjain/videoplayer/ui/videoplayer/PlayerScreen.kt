@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Warning
@@ -105,14 +106,27 @@ fun PlayerRoute(
 
 
         Spacer(modifier = Modifier.height(8.dp))
-        IconButton(onClick = {
-            selectVideoLauncher.launch("video/mp4")
-        }) {
-            Icon(
-                imageVector = Icons.Default.Face,
-                contentDescription = "Select video"
-            )
+
+        Row {
+            IconButton(onClick = {
+                selectVideoLauncher.launch("video/mp4")
+            }) {
+                Icon(
+                    imageVector = Icons.Default.Face,
+                    contentDescription = "Select video"
+                )
+            }
+
+            IconButton(onClick = {
+                viewModel.playOnlineVideo()
+            }) {
+                Icon(
+                    imageVector = Icons.Default.Email,
+                    contentDescription = "Select HLS Video"
+                )
+            }
         }
+
         Spacer(modifier = Modifier.height(16.dp))
         LazyColumn(
             modifier = Modifier.fillMaxWidth()

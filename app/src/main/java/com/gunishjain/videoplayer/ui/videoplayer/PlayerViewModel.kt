@@ -43,6 +43,13 @@ class PlayerViewModel @Inject constructor(
         player.addMediaItem(MediaItem.fromUri(uri))
     }
 
+    fun playOnlineVideo() {
+        player.stop()
+        player.setMediaItem(MediaItem.fromUri("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"))
+        player.prepare()
+        player.play()
+    }
+
     fun playVideo(uri: Uri){
         player.setMediaItem(
             videoItems.value.find {
