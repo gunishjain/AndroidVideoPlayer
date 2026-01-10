@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.gunishjain.videoplayer.ui.theme.VideoPlayerTheme
 import com.gunishjain.videoplayer.ui.videoplayer.PlayerRoute
+import com.gunishjain.videoplayer.ui.videoplayerAndroidView.AndroidViewPlayerRoute
 import dagger.hilt.android.AndroidEntryPoint
 
 
@@ -21,9 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             VideoPlayerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    PlayerRoute(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    AndroidViewPlayerRoute()
                 }
             }
         }
